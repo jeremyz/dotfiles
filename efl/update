@@ -7,7 +7,7 @@ export LOCAL_CONF=$DIR/efl-build.conf
 source "$HOME/bin/efl-build-fcts"
 [ -r "$LOCAL_CONF" ] && source "$LOCAL_CONF"
 
-declare -a cfgs=(efl e terminology evisum rage ephoto edi echart eclair enigmatic eternity equation xdg)
+declare -a cfgs=(efl e terminology evisum rage ephoto edi echart eclair enigmatic eternity engage endorse equation xdg)
 declare -A build_cfgs=(
 ["efl",0]="core/efl"
 ["efl",1]="-Defl-one=true -Doptimization=2 -Dharfbuzz=true -Dbuild-examples=false -Dbuild-tests=false -Ddrm=true -Dwl=true -Dbindings="
@@ -31,6 +31,10 @@ declare -A build_cfgs=(
 ["eclair",2]="netstar/eclair"
 ["enigmatic",0]="apps/enigmatic"
 ["enigmatic",2]="netstar/enigmatic"
+["engage",0]="apps/engage"
+["engage",2]="netstar/engage"
+["endorse",0]="apps/endorse"
+["endorse",2]="netstar/endorse"
 ["eternity",0]="apps/eternity"
 ["eternity",2]="netstar/eternity"
 ["equation",0]="apps/equation"
