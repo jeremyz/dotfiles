@@ -1,5 +1,6 @@
 {
-  "lastChangelogVersion": "1.6.1",
+  "lastChangelogVersion": "1.7.0",
+  "theme": "dark",
   "tuiMode": "regular",
   "quietStartup": true,
   "defaultProvider": "github-copilot",
