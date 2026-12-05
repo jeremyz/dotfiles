@@ -1,27 +1,43 @@
 #! /usr/bin/sh
 
-# Typematrix : 1e54:2030
-#SUBSYSTEM=="input", ATTRS{idVendor}=="1e54", ATTRS{idProduct}=="2030", RUN+="/home/jeyzu/bin/kbd_switch $env{ACTION}"
-# ExtraDox : feed:1990
-#SUBSYSTEM=="input", ATTRS{idVendor}=="feed", ATTRS{idProduct}=="1990", RUN+="/home/jeyzu/bin/kbd_switch $env{ACTION}"
-
+# Must live on the root fs (/home is not mounted at udev coldplug time) :
+#   sudo install -m755 kbd_switch /usr/local/bin/kbd_switch
+#
+# /etc/udev/rules.d/usb.rules :
+# Typematrix : 1e54:2030 / ExtraDox : feed:1990
+#SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_VENDOR_ID}=="1e54", ENV{ID_MODEL_ID}=="2030", RUN+="/usr/local/bin/kbd_switch $env{ACTION}"
+#SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_VENDOR_ID}=="feed", ENV{ID_MODEL_ID}=="1990", RUN+="/usr/local/bin/kbd_switch $env{ACTION}"
+#
+# sudo tee /etc/systemd/system/kbd-switch.service << EOF
+#Boot (re-apply after systemd-vconsole-setup) : /etc/systemd/system/kbd-switch.service
+#[Unit]
+#Description=Select console keymap based on plugged keyboard
+#After=systemd-vconsole-setup.service systemd-udev-settle.service systemd-udev-trigger.service
+#[Service]
+#Type=oneshot
+#ExecStart=/usr/local/bin/kbd_switch boot
+#[Install]
+#WantedBy=multi-user.target
+#EOF
+# sudo systemctl daemon-reload && sudo systemctl enable kbd-switch.service
 
 ACTION=$1
 
-if [ "$ACTION" = "add" ]; then
+is_known_keyboard() {
+  for d in /sys/bus/usb/devices/*; do
+    [ -r "$d/idVendor" ] || continue
+    case "$(cat "$d/idVendor"):$(cat "$d/idProduct")" in
+      1e54:2030|feed:1990) return 0 ;;
+    esac
+  done
+  return 1
+}
 
-    UPTIME=$(cut -d. -f1 /proc/uptime)
-    if [ "$UPTIME" -lt 30 ]; then
-        sleep 4
-    fi
+# on remove, sysfs may still list the device for a moment
+[ "$ACTION" = "remove" ] && sleep 0.5
 
-    /usr/bin/loadkeys "fr-bepo"
-    exit 0
-fi
-
-if [ "$ACTION" = "remove" ]; then
-    if ! lsusb | grep -qE "(feed:1990|05a4:9841|extradox|typematrix)"
-    then
-        /usr/bin/loadkeys "fr_CH"
-    fi
+if is_known_keyboard; then
+  /usr/bin/loadkeys -q "fr-bepo"
+else
+  /usr/bin/loadkeys -q "fr_CH-latin1"
 fi
