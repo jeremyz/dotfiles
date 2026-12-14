@@ -30,7 +30,6 @@ export CC=${CC:-"ccache gcc"}
 export CFLAGS=${CFLAGS:-"-O2 -march=native -ffast-math -W -Wall -Wextra -Wshadow -Wstrict-prototypes"} # -ggdb3
 
 export PATH=$PREFIX/bin:$PATH
-export LD_LIBRARY_PATH=$PREFIX"/lib"
 export PKG_CONFIG_PATH=$PREFIX"/lib/pkgconfig"
 
 GIT_PULL=${GIT_PULL:-1}
@@ -92,6 +91,7 @@ function build()
    local src_dir=$1
    local autogen_flags=" --prefix=${PREFIX} $2"
    local extra=$3
+   local build_cmd=$4
 
    local use_make=$USE_MAKE
    local use_meson=$USE_MESON
@@ -125,7 +125,11 @@ function build()
       [ "$HEAD_PREV" != "$HEAD_AFTER" ] && do_build=1
    fi
 
-   if [ "$do_build" -gt 0 ] && [ "$use_make" -eq 1 ]
+   if [ "$do_build" -gt 0 ] && [ -n "$build_cmd" ]
+   then
+      echo -e "  $RED:: build $RESET"
+      exec_cmd "$build_cmd" || fatal "$build_cmd"
+   elif [ "$do_build" -gt 0 ] && [ "$use_make" -eq 1 ]
    then
       do_make "$2"
    elif [ "$do_build" -gt 0 ] && [ "$use_meson" -eq 1 ] && [ -f "meson.build" ]
