@@ -27,10 +27,10 @@ function ApplyColorscheme(scheme)
   hl(0, "StatusLine", { fg = "#008f11", bg = "#000000" })
   hl(0, "GitSignsCurrentLineBlame", { fg = "#12a123", bg = "#000000" })
 
-  hl(0, 'DiffAdd',    { bg = '#208020' })
-  hl(0, 'DiffChange', { bg = '#303080' })
-  hl(0, 'DiffDelete', { bg = '#802020' })
-  hl(0, 'DiffText',   { bg = '#3030a0' })
+  hl(0, 'DiffAdd',    { bg = '#1f3324' })
+  hl(0, 'DiffChange', { bg = '#1f2638' })
+  hl(0, 'DiffDelete', { bg = '#3a2226', fg = '#5a3a3e' })
+  hl(0, 'DiffText',   { bg = '#2c3a5c' })
 end
 
 --ApplyColorscheme('gruvbox')
