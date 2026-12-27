@@ -27,6 +27,14 @@ require("lazy").setup({
     end,
   },
   'tpope/vim-fugitive',
+  {
+    "krisajenkins/oversight.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    cmd = "Oversight",
+    config = function()
+        require("oversight").setup()
+    end,
+  },
   'embear/vim-localvimrc',
   {
     'stevearc/oil.nvim',

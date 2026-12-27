@@ -17,6 +17,52 @@ keymap('', 'r', 'l', opts)
 -- {ts} = « bas / haut »
 keymap('', 't', 'j', opts)
 keymap('', 's', 'k', opts)
+-- Plugins (ex. oversight.nvim) qui écrasent {c}/{t}/{s}/{r} en local au buffer
+-- ({s}/{c} -> <Nop>) ou qui définissent leurs propres {hjkl}/{c}/{r} :
+-- on applique le même échange que globalement, en réutilisant les mappings
+-- locaux du plugin s'ils existent :
+--   {ctsr} -> h/j/k/l locaux (sinon natifs)
+--   {h} -> r local (ex. « toggle reviewed »), {l} -> c local (ex. « comment »)
+local bepo_buffer_swaps = {
+  -- lhs = { cible, repli natif si la cible n'est pas mappée localement }
+  c = { 'h', 'h' },
+  t = { 'j', 'j' },
+  s = { 'k', 'k' },
+  r = { 'l', 'l' },
+  h = { 'r', nil }, -- sinon on garde le mapping global
+  l = { 'c', nil },
+}
+
+local function bepo_buffer_nav(buf)
+  if vim.b[buf].bepo_nav_done then return end
+  -- Photo des mappings locaux AVANT de les modifier
+  local locals = {}
+  for _, m in ipairs(vim.api.nvim_buf_get_keymap(buf, 'n')) do
+    locals[m.lhs] = m
+  end
+  for lhs, spec in pairs(bepo_buffer_swaps) do
+    local m = locals[spec[1]]
+    local rhs = m and (m.callback or m.rhs) or spec[2]
+    if rhs and rhs ~= '<Nop>' and rhs ~= '' then
+      vim.keymap.set('n', lhs, rhs, {
+        buffer = buf, silent = true, nowait = true,
+        desc = m and m.desc or nil,
+      })
+    end
+  end
+  vim.b[buf].bepo_nav_done = true
+end
+
+vim.api.nvim_create_autocmd('BufEnter', {
+  group = vim.api.nvim_create_augroup('bepo_plugin_nav', { clear = true }),
+  pattern = 'oversight://*',
+  callback = function(ev)
+    vim.schedule(function()
+      if vim.api.nvim_buf_is_valid(ev.buf) then bepo_buffer_nav(ev.buf) end
+    end)
+  end,
+})
+
 -- {CR} = « haut / bas de l'écran »
 -- keymap('', 'C', 'H', opts)
 -- keymap('', 'R', 'L', opts)
