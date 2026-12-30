@@ -1,0 +1,92 @@
+# tuicr — bépo : même échange que nvim/lua/user/bepo.lua
+#   {ctsr} -> h/j/k/l
+#   {h} -> r (fichier relu), {H} -> R (hunk relu)
+#   {l} -> c (commentaire ligne), {L} -> C (commentaire fichier)
+#   {k} -> s (suggestion, en mode visuel)
+# <leader> = <Space> comme dans nvim ; replier/déplier passe sur {za}
+# (ne pas mettre "<Space>" = "none" dans diff/file-tree/commits : ça masque le leader)
+
+leader = " "
+
+[keys.normal]
+"c" = "scroll-left"
+"t" = "cursor-down"
+"s" = "cursor-up"
+"r" = "scroll-right"
+"h" = "toggle-reviewed"
+"H" = "toggle-hunk-reviewed"
+"l" = "comment-line"
+"L" = "comment-file"
+"j" = "none"
+"k" = "none"
+"C" = "none"
+"R" = "none"
+"<leader>c" = "focus-left"
+"<leader>t" = "focus-down"
+"<leader>s" = "focus-up"
+"<leader>r" = "focus-right"
+"<leader>l" = "comment-review"
+"<leader>k" = "toggle-commits"
+"<leader>h" = "none"
+"<leader>j" = "none"
+
+[keys.diff]
+"za" = "toggle-expand"
+
+[keys.file-tree]
+"za" = "toggle-expand"
+
+[keys.commits]
+"za" = "toggle-select"
+
+[keys.visual]
+"t" = "cursor-down"
+"s" = "cursor-up"
+"l" = "comment-range"
+"k" = "suggest-range"
+"j" = "none"
+"c" = "none"
+
+[keys.summary]
+"t" = "cursor-down"
+"s" = "cursor-up"
+"j" = "none"
+"k" = "none"
+
+[keys.help]
+"t" = "cursor-down"
+"s" = "cursor-up"
+"j" = "none"
+"k" = "none"
+
+[keys.messages]
+"t" = "cursor-down"
+"s" = "cursor-up"
+"j" = "none"
+"k" = "none"
+
+[keys.targets]
+"t" = "cursor-down"
+"s" = "cursor-up"
+"h" = "toggle-review-requested"
+"j" = "none"
+"k" = "none"
+"r" = "none"
+
+[keys.theme-picker]
+"t" = "cursor-down"
+"s" = "cursor-up"
+"j" = "none"
+"k" = "none"
+
+[keys.submit-picker]
+"t" = "cursor-down"
+"s" = "cursor-up"
+"j" = "none"
+"k" = "none"
+
+[keys.submit-resolver]
+"t" = "cursor-down"
+"s" = "cursor-up"
+"k" = "submit-advance"
+"j" = "none"
