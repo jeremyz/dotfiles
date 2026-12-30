@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.12.0",
   "theme": "dark",
   "tuiMode": "regular",
   "quietStartup": true,
@@ -10,5 +10,6 @@
   },
   "packages": [
     "npm:pi-session-manager"
-  ]
+  ],
+  "hideThinkingBlock": true
 }
